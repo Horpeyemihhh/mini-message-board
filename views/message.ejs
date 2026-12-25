@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body class="bg-slate-100 min-h-screen text-slate-800">
+  <main class="max-w-lg mx-auto p-6">
+    <a href="/" class="text-indigo-600 hover:underline">← Back</a>
+
+    <article class="bg-white rounded-xl shadow p-6 mt-4">
+      <h1 class="text-2xl font-bold"><%= message.user %></h1>
+      <p class="text-sm text-slate-400 mt-1"><%= message.added.toLocaleString() %></p>
+      <p class="mt-4 text-slate-700"><%= message.text %></p>
+    </article>
+
+    <%- include('partials/footer') %>
+  </main>
+</body>
+</html>

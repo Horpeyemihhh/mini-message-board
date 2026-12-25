@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body class="bg-slate-100 min-h-screen text-slate-800">
+  <main class="max-w-lg mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6">New message</h1>
+
+    <form action="/new" method="POST" class="bg-white rounded-xl shadow p-6 space-y-4">
+      <div>
+        <label for="authorName" class="block text-sm font-medium mb-1">Your name</label>
+        <input id="authorName" name="authorName" type="text" required
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      </div>
+      <div>
+        <label for="messageText" class="block text-sm font-medium mb-1">Message</label>
+        <textarea id="messageText" name="messageText" rows="4" required
+          class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+          Send
+        </button>
+        <a href="/" class="text-slate-500 hover:underline">Cancel</a>
+      </div>
+    </form>
+
+    <%- include('partials/footer') %>
+  </main>
+</body>
+</html>

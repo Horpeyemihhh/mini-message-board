@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body class="bg-slate-100 min-h-screen text-slate-800">
+  <main class="max-w-2xl mx-auto p-6">
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-3xl font-bold">Mini Message Board</h1>
+      <a href="/new" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+        New message
+      </a>
+    </header>
+
+    <% if (messages.length === 0) { %>
+      <p class="text-slate-500">No messages yet. Be the first to post!</p>
+    <% } %>
+
+    <ul class="space-y-4">
+      <% messages.forEach((msg) => { %>
+        <li class="bg-white rounded-xl shadow p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-lg"><%= msg.user %></h2>
+            <span class="text-sm text-slate-400"><%= msg.added.toLocaleDateString() %></span>
+          </div>
+          <p class="mt-2 text-slate-600"><%= msg.text %></p>
+          <a href="/message/<%= msg.id %>" class="inline-block mt-3 text-indigo-600 font-medium hover:underline">
+            Open →
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+
+    <%- include('partials/footer') %>
+  </main>
+</body>
+</html>
